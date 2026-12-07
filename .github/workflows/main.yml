@@ -1,0 +1,19 @@
+name: Build Rajab CNC App
+on: [push]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pyinstaller pillow
+      - name: Convert Logo to Icon
+        run: python -c "from PIL import Image; img = Image.open('IMG_20261207_215322.jpg'); img.save('logo.ico', format='ICO', sizes=[(256, 256)])"
+      - name: Build EXE with Name and Icon
+        run: pyinstaller --onefile --noconsole --icon=logo.ico --name="شركة رجب" CNC_Connect.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Rajab-CNC-App
+          path: dist/*.exe
