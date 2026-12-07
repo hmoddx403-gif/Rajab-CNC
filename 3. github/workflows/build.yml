@@ -1,0 +1,17 @@
+name: Build App
+on: [push]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pyinstaller pillow
+      - run: python -c "from PIL import Image; Image.open('IMG_20261207_215322.jpg').save('logo.ico')"
+      - run: pyinstaller --onefile --noconsole --icon=logo.ico --name="شركة رجب" CNC_Connect.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Rajab-CNC-App
+          path: dist/*.exe
