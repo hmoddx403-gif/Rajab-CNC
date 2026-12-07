@@ -1,0 +1,9 @@
+image: Visual Studio 2022
+install:
+  - pip install pyinstaller pillow
+build_script:
+  - python -c "from PIL import Image; Image.open('IMG_20261207_215322.jpg').save('logo.ico')"
+  - pyinstaller --onefile --noconsole --icon=logo.ico --name="شركة رجب" CNC_Connect.py
+artifacts:
+  - path: dist\*.exe
+    name: RajabCNC
